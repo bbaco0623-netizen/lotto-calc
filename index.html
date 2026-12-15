@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로또 실수령액 계산기 · 로또 번호 생성기 5게임 | 잭팟랩</title>
+<meta name="description" content="로또 1~5등 당첨금 세금을 2026년 기준(200만원 이하 비과세, 3억원 이하 22%, 3억원 초과분 33%)으로 계산해 실수령액을 바로 확인하세요. 로또 번호 5게임 자동 생성, 고정수·제외수 설정, 복사 기능까지 무료. 회원가입 없이 모바일에서 바로 사용.">
+<meta name="keywords" content="로또 실수령액, 로또 세금, 로또 당첨금 계산기, 로또 실수령액 계산기, 로또 번호 생성기, 로또 자동번호, 로또 1등 실수령액, 로또 2등 세금, 잭팟랩">
+<meta name="author" content="잭팟랩">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0d1b2a">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://bbaco0623-netizen.github.io/lotto-calc/">
+
+<!-- 공유(카카오톡·네이버·SNS) 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="잭팟랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="로또 실수령액 계산기 · 로또 번호 생성기 | 잭팟랩">
+<meta property="og:description" content="1등 20억 당첨되면 실수령은? 세금까지 계산해 바로 알려주는 무료 계산기. 로또 번호 5게임도 한 번에 뽑아 복사하세요.">
+<meta property="og:url" content="https://bbaco0623-netizen.github.io/lotto-calc/">
+<meta property="og:image" content="https://bbaco0623-netizen.github.io/lotto-calc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="잭팟랩 로또 실수령액 계산기와 번호 생성기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="로또 실수령액 계산기 · 로또 번호 생성기 | 잭팟랩">
+<meta name="twitter:description" content="1등 20억 실수령액을 3초 만에. 로또 번호 5게임 생성까지 무료.">
+<meta name="twitter:image" content="https://bbaco0623-netizen.github.io/lotto-calc/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230d1b2a'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%23fbc400'/%3E%3Ccircle cx='41' cy='30' r='9' fill='%23ff7272'/%3E%3Ccircle cx='30' cy='44' r='9' fill='%2369c8f2'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "잭팟랩 로또 실수령액 계산기 & 번호 조합기",
+      "url": "https://bbaco0623-netizen.github.io/lotto-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "모든 기기 (웹 브라우저)",
+      "inLanguage": "ko",
+      "description": "로또 당첨금 세금과 실수령액을 계산하고, 고정수·제외수를 반영한 로또 번호 5게임을 생성하는 무료 웹 도구입니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "잭팟랩" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "로또 1등 20억원에 당첨되면 세금은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "당첨금 20억원이면 3억원까지 22%인 6,600만원, 3억원을 넘는 17억원에 33%인 5억 6,100만원을 더해 모두 6억 2,700만원을 원천징수하고, 실수령액은 13억 7,300만원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "200만원 이하 당첨금은 세금이 없나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 복권 당첨금은 건별 200만원 이하이면 비과세입니다. 다만 200만원을 1원이라도 넘으면 넘는 부분만이 아니라 당첨금 전액에 22%가 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3억원을 넘으면 33%를 전부 내야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 3억원까지는 22%, 3억원을 초과하는 부분에만 33%가 적용됩니다. 4억원이면 3억원의 22%(6,600만원)와 1억원의 33%(3,300만원)를 더한 9,900만원이 세금입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "당첨금 세금은 다음 해 5월에 종합소득세로 또 신고해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "복권 당첨금은 분리과세 기타소득입니다. 당첨금을 받을 때 원천징수로 세금이 끝나며, 다음 해 5월 종합소득세 신고 때 월급이나 사업소득에 합산하지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "번호 생성기가 만든 번호가 당첨 확률을 높여 주나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 무작위로 뽑은 번호이므로 1게임의 1등 확률은 어떤 번호를 골라도 8,145,060분의 1로 같습니다. 고정수와 제외수는 번호 선택의 편의를 위한 기능입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#ffffff; --ink:#12203a; --muted:#63708a; --line:#e4e9f2;
+    --brand:#0e7a4f; --brand-dark:#0a5c3b; --gold:#f2b705; --navy:#0d1b2a;
+    --shadow:0 6px 24px rgba(18,32,58,.07);
+    --ball-y:#fbc400; --ball-b:#69c8f2; --ball-r:#ff7272; --ball-g:#aaaaaa; --ball-gr:#b0d840;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.62;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand-dark); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+  /* ===== 히어로 ===== */
+  .hero{
+    background:radial-gradient(1100px 420px at 50% -20%, #23406b 0%, #0d1b2a 62%, #0b1622 100%);
+    color:#fff; padding:20px 0 30px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.02em}
+  .brand .mark{
+    width:34px; height:34px; border-radius:11px; flex:0 0 auto;
+    background:linear-gradient(150deg,#fdd54a,#e9a400); color:#2a1c00;
+    display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:900;
+    box-shadow:0 3px 10px rgba(242,183,5,.35);
+  }
+  .brand small{display:block; font-size:11px; font-weight:600; color:#9fb2cf; letter-spacing:.12em}
+  .brand .name{font-size:16px}
+  .hero h1{
+    margin:18px 0 8px; font-size:clamp(23px,5.4vw,36px); line-height:1.28; letter-spacing:-.03em; font-weight:800;
+  }
+  .hero h1 .accent{color:#ffd24a}
+  .hero p.lead{margin:0; color:#c3d0e4; font-size:clamp(13.5px,3.4vw,16px); max-width:640px}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:16px}
+  .chip{
+    background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.16);
+    color:#e8eef8; border-radius:999px; padding:5px 11px; font-size:12px; font-weight:600;
+  }
+  .chip b{color:#ffd24a}
+
+  /* ===== 상단 메뉴 ===== */
+  .quicknav{
+    position:sticky; top:0; z-index:30; background:rgba(255,255,255,.94);
+    backdrop-filter:saturate(180%) blur(8px); border-bottom:1px solid var(--line);
+  }
+  .quicknav .wrap{display:flex; gap:6px; overflow-x:auto; padding-top:8px; padding-bottom:8px; scrollbar-width:none}
+  .quicknav .wrap::-webkit-scrollbar{display:none}
+  .quicknav a{
+    flex:0 0 auto; font-size:13px; font-weight:700; color:#3c4a63; padding:6px 11px;
+    border-radius:999px; background:#f1f4f9; white-space:nowrap;
+  }
+  .quicknav a:hover{background:#e6ebf4; text-decoration:none}
+
+  main{padding:18px 0 8px}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:20px; box-shadow:var(--shadow); margin-bottom:16px;
+  }
+  section{scroll-margin-top:60px}
+  h2{font-size:clamp(19px,4.2vw,23px); letter-spacing:-.03em; margin:0 0 6px; font-weight:800; line-height:1.35}
+  h2 .num{
+    display:inline-block; width:24px; height:24px; border-radius:8px; background:var(--brand);
+    color:#fff; font-size:13px; text-align:center; line-height:24px; margin-right:7px; vertical-align:2px;
+  }
+  h3{font-size:16px; margin:18px 0 8px; letter-spacing:-.02em}
+  .sub{color:var(--muted); font-size:13.5px; margin:0 0 16px}
+
+  /* ===== 계산기 ===== */
+  .field-row{display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end}
+  .field{flex:1 1 240px; min-width:0}
+  .field label{display:block; font-size:13px; font-weight:700; color:#3c4a63; margin-bottom:6px}
+  .input-box{position:relative; display:flex; align-items:center}
+  #prize{
+    width:100%; font-size:clamp(20px,5vw,26px); font-weight:800; letter-spacing:-.02em;
+    padding:13px 42px 13px 15px; border:2px solid #d6dded; border-radius:13px;
+    background:#fbfcfe; color:var(--ink); font-family:inherit; font-variant-numeric:tabular-nums;
+    outline:none; transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  #prize:focus{border-color:var(--brand); background:#fff; box-shadow:0 0 0 4px rgba(14,122,79,.12)}
+  .input-box .unit{position:absolute; right:14px; font-size:15px; font-weight:700; color:var(--muted); pointer-events:none}
+  .hint{font-size:12px; color:var(--muted); margin:7px 0 0}
+
+  .presets{display:flex; flex-wrap:wrap; gap:7px; margin-top:13px}
+  .presets button{
+    font:inherit; font-size:12.5px; font-weight:700; color:#2c3a52; cursor:pointer;
+    background:#f1f4f9; border:1px solid #e0e6f0; border-radius:10px; padding:8px 11px; line-height:1.2;
+    transition:background .15s, border-color .15s, transform .1s;
+  }
+  .presets button:hover{background:#e6ecf7; border-color:#cdd7e8}
+  .presets button:active{transform:scale(.97)}
+  .presets button.on{background:#e6f4ee; border-color:#9fd2b9; color:var(--brand-dark)}
+  .presets button span{display:block; font-size:10.5px; font-weight:600; color:var(--muted); margin-top:1px}
+  .presets button.on span{color:#3d8a68}
+
+  .result{
+    margin-top:18px; border-radius:16px; padding:18px 18px 16px; color:#fff;
+    background:linear-gradient(135deg,#0f2438 0%,#173b56 100%);
+    box-shadow:0 10px 26px rgba(15,36,56,.22);
+  }
+  .result .label{font-size:12.5px; color:#a9bdd6; font-weight:700; letter-spacing:.02em}
+  .result .big{
+    font-size:clamp(30px,8vw,46px); font-weight:900; letter-spacing:-.035em; line-height:1.1;
+    color:#ffd24a; font-variant-numeric:tabular-nums; margin:4px 0 2px; word-break:break-all;
+  }
+  .result .big small{font-size:.55em; font-weight:800; color:#ffe89b; margin-left:3px}
+  .result .korean{font-size:13px; color:#bcd0e6; font-weight:600}
+  .result .meta{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin-top:15px;
+    background:rgba(255,255,255,.10); border-radius:12px; overflow:hidden;
+  }
+  .result .meta div{background:rgba(255,255,255,.045); padding:10px 11px; min-width:0}
+  .result .meta dt{font-size:11.5px; color:#a9bdd6; font-weight:600; margin:0 0 2px}
+  .result .meta dd{margin:0; font-size:14.5px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em; overflow-wrap:anywhere}
+  .result .meta dd.warn{color:#ffb4a8}
+
+  .table-wrap{overflow-x:auto; margin-top:16px; -webkit-overflow-scrolling:touch}
+  table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; min-width:600px}
+  caption{caption-side:bottom; text-align:left; font-size:11.5px; color:var(--muted); padding-top:9px}
+  th,td{padding:10px 8px; font-size:13px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap}
+  th:first-child, td:first-child{text-align:left; white-space:normal; min-width:132px}
+  thead th{background:#f5f7fb; color:#44526b; font-size:12px; font-weight:800; border-bottom:1px solid #dde4ef}
+  tbody tr.on{background:#f2faf6}
+  tbody tr.on td:first-child{box-shadow:inset 3px 0 0 var(--brand); font-weight:700}
+  tbody tr.total td{font-weight:800; background:#f8fafd; border-top:2px solid #dde4ef}
+  td.hi{color:#b3261e; font-weight:700}
+  td.zero{color:#98a4b8}
+
+  .notes{margin:16px 0 0; padding:14px 15px 14px 15px; background:#f7f9fc; border:1px solid var(--line); border-radius:13px}
+  .notes p{margin:0 0 8px; font-size:12.8px; color:#4a586f; line-height:1.6}
+  .notes p:last-child{margin-bottom:0}
+  .notes b{color:var(--ink)}
+  .notes .em{color:#b3261e; font-weight:700}
+  .tip{
+    display:none; margin-top:14px; padding:12px 14px; border-radius:12px;
+    background:#fff6f4; border:1px solid #f6cfc7; color:#8f2d1c; font-size:12.8px; line-height:1.6;
+  }
+  .tip.show{display:block}
+  .tip b{font-weight:800}
+
+  /* ===== 세율 안내 카드 ===== */
+  .rates{display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px}
+  .rate{border:1px solid var(--line); border-radius:14px; padding:14px 15px; background:#fbfcfe; display:flex; gap:13px; align-items:flex-start}
+  .rate .tag{
+    flex:0 0 auto; min-width:74px; text-align:center; border-radius:10px; padding:7px 6px;
+    font-size:17px; font-weight:900; letter-spacing:-.03em; font-variant-numeric:tabular-nums;
+  }
+  .rate.r1 .tag{background:#e8f6ee; color:#0b6b45}
+  .rate.r2 .tag{background:#eaf2fd; color:#1d5aa8}
+  .rate.r3 .tag{background:#fdeeea; color:#b3402a}
+  .rate b{display:block; font-size:13.5px; margin-bottom:1px}
+  .rate p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.55}
+
+  /* ===== 번호 생성기 ===== */
+  .pad-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:16px 0 8px}
+  .pad-head .t{font-size:13.5px; font-weight:800}
+  .pad-head .t em{font-style:normal; font-weight:600; color:var(--muted); font-size:12px}
+  .count{font-size:12px; font-weight:700; color:var(--brand-dark); background:#e8f6ee; border-radius:999px; padding:3px 9px}
+  .count.ex{color:#b3261e; background:#fdecea}
+  .pad{display:grid; grid-template-columns:repeat(9,1fr); gap:5px}
+  .padbtn{
+    font:inherit; font-size:12.5px; font-weight:700; font-variant-numeric:tabular-nums;
+    padding:0; height:34px; border-radius:9px; cursor:pointer;
+    background:#f4f6fa; border:1px solid #e3e8f1; color:#3c4a63;
+    transition:background .12s, border-color .12s, color .12s, transform .08s;
+  }
+  .padbtn:hover{background:#e9eef7}
+  .padbtn:active{transform:scale(.94)}
+  .pad.fixed .padbtn.sel{background:var(--gold); border-color:#d9a300; color:#2a1c00; box-shadow:0 2px 6px rgba(242,183,5,.35)}
+  .pad.excluded .padbtn.sel{background:#ffe7e3; border-color:#e9a79c; color:#b3261e; text-decoration:line-through}
+
+  .gen-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .btn{
+    font:inherit; font-size:14px; font-weight:800; cursor:pointer; border:0; border-radius:12px;
+    padding:13px 18px; line-height:1.2; display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    transition:transform .1s, box-shadow .15s, background .15s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--brand); color:#fff; box-shadow:0 6px 16px rgba(14,122,79,.28); flex:1 1 200px}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{background:#fff; color:#3c4a63; border:1px solid #d7dfec}
+  .btn-ghost:hover{background:#f4f7fb}
+  .btn-copy{background:#12203a; color:#fff}
+  .btn-copy:hover{background:#1c2f4f}
+  .btn-copy.done{background:#0e7a4f}
+
+  .games{margin-top:16px; display:grid; gap:8px}
+  .game{
+    display:flex; align-items:center; gap:8px; padding:9px 10px; border-radius:13px;
+    background:#f7f9fc; border:1px solid #eaeff7;
+  }
+  .game .idx{flex:0 0 auto; font-size:11.5px; font-weight:800; color:#68758d; width:40px}
+  .balls{display:flex; gap:6px; flex-wrap:wrap; flex:1 1 auto}
+  .ball{
+    width:36px; height:36px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+    font-size:14px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:-.02em;
+    box-shadow:inset -2px -3px 7px rgba(0,0,0,.16), 0 2px 5px rgba(18,32,58,.14);
+  }
+  .ball.c1{background:radial-gradient(circle at 30% 25%, #ffe066, var(--ball-y)); color:#4a3600}
+  .ball.c2{background:radial-gradient(circle at 30% 25%, #9adcf8, var(--ball-b)); color:#0b3752}
+  .ball.c3{background:radial-gradient(circle at 30% 25%, #ff9d9d, var(--ball-r))}
+  .ball.c4{background:radial-gradient(circle at 30% 25%, #cfd3da, var(--ball-g))}
+  .ball.c5{background:radial-gradient(circle at 30% 25%, #d3e87a, var(--ball-gr)); color:#243300}
+  .ball.fix{box-shadow:inset -2px -3px 7px rgba(0,0,0,.16), 0 0 0 2.5px var(--gold)}
+  .rowcopy{
+    flex:0 0 auto; font:inherit; font-size:11.5px; font-weight:700; color:#5a6880; cursor:pointer;
+    background:#fff; border:1px solid #dde4ef; border-radius:9px; padding:6px 9px;
+  }
+  .rowcopy:hover{background:#eef3fa}
+  .gen-msg{margin:10px 0 0; font-size:12.5px; font-weight:700; color:#b3261e; min-height:0}
+  .gen-msg:empty{display:none}
+  .stat-line{margin-top:12px; font-size:12px; color:var(--muted)}
+  .stat-line b{color:var(--ink); font-variant-numeric:tabular-nums}
+
+  /* ===== 프로모 배너 ===== */
+  .banner{
+    background:linear-gradient(120deg,#12203a 0%,#1d3454 100%); color:#fff; border-radius:18px;
+    padding:20px; margin:16px 0; display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between;
+    box-shadow:0 8px 24px rgba(18,32,58,.18);
+  }
+  .banner strong{display:block; font-size:15.5px; letter-spacing:-.02em; line-height:1.4}
+  .banner p{margin:5px 0 0; font-size:12.8px; color:#b9c8de; line-height:1.55}
+  .banner-btns{display:flex; gap:8px; flex-wrap:wrap}
+  .banner a{
+    display:inline-flex; align-items:center; gap:6px; border-radius:11px; padding:10px 14px;
+    font-size:13px; font-weight:800; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2);
+  }
+  .banner a:hover{text-decoration:none; background:rgba(255,255,255,.2)}
+  .banner a.yt{background:#ff2d2d; border-color:#ff2d2d}
+  .banner a.yt:hover{background:#e01f1f}
+  .banner a.cafe{background:#03c75a; border-color:#03c75a; color:#04231a}
+  .banner a.cafe:hover{background:#02b351}
+
+  /* ===== 광고 슬롯 ===== */
+  .ad-slot{
+    display:flex; align-items:center; justify-content:center; min-height:96px; margin:0 0 16px;
+    border:1px dashed #d3dbe8; border-radius:14px; background:#fafbfe;
+    color:#9aa6ba; font-size:11.5px; letter-spacing:.06em; text-align:center; padding:12px;
+  }
+
+  /* ===== FAQ ===== */
+  details.faq{border-bottom:1px solid var(--line); padding:12px 0}
+  details.faq:last-of-type{border-bottom:0; padding-bottom:0}
+  details.faq summary{
+    cursor:pointer; font-size:13.8px; font-weight:800; letter-spacing:-.02em; list-style:none;
+    display:flex; gap:8px; align-items:flex-start; color:#1b2a44;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{
+    content:"Q"; flex:0 0 auto; width:18px; height:18px; border-radius:6px; background:#eaf2fd;
+    color:#1d5aa8; font-size:11px; font-weight:900; text-align:center; line-height:18px; margin-top:2px;
+  }
+  details.faq[open] summary::before{background:#1d5aa8; color:#fff}
+  details.faq p{margin:8px 0 2px 26px; font-size:13px; color:#4a586f; line-height:1.65}
+
+  /* ===== 푸터 ===== */
+  footer{padding:6px 0 40px; color:#7c879b; font-size:11.8px; line-height:1.7}
+  footer .fcard{background:#eef1f7; border-radius:14px; padding:16px 17px; margin-bottom:14px}
+  footer b{color:#4a586f}
+  footer .fnav{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; font-weight:700}
+  footer .fnav a{color:#43536d}
+  .copyright{font-size:11.5px; color:#96a0b2}
+
+  @media (min-width:720px){
+    .card{padding:26px 28px}
+    .rates{grid-template-columns:repeat(3,1fr)}
+    .rate{flex-direction:column; gap:8px}
+    .rate .tag{min-width:0; align-self:flex-start; padding:6px 12px}
+    .ball{width:40px; height:40px; font-size:15px}
+    .padbtn{height:38px; font-size:13px}
+    .game{padding:10px 14px}
+    .game .idx{width:46px; font-size:12px}
+    .result{padding:22px 24px}
+    .result .meta div{padding:12px 14px}
+  }
+  @media (max-width:420px){
+    .pad{gap:4px}
+    .padbtn{height:31px; font-size:11.5px; border-radius:8px}
+    .ball{width:32px; height:32px; font-size:13px}
+    .balls{gap:5px}
+    .game .idx{width:34px; font-size:10.5px}
+    .rowcopy{padding:5px 7px; font-size:11px}
+    .result .meta dd{font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">잭</span>
+      <span>
+        <span class="name">잭팟랩</span>
+        <small>JACKPOT LAB</small>
+      </span>
+    </div>
+    <h1>로또 당첨금 <span class="accent">실수령액</span> 계산기<br>+ <span class="accent">번호 5게임</span> 한 번에</h1>
+    <p class="lead">당첨금을 넣으면 세금과 실수령액을 3초 만에. 고정수·제외수를 넣어 로또 번호 5게임도 바로 뽑아 복사하세요. 회원가입 없이 무료입니다.</p>
+    <div class="chips">
+      <span class="chip"><b>2026년</b> 세법 기준</span>
+      <span class="chip">1등 <b>20억</b> → 실수령 <b>13억 7,300만</b></span>
+      <span class="chip">광고·결제 없음</span>
+    </div>
+  </div>
+</header>
+
+<nav class="quicknav" aria-label="바로가기">
+  <div class="wrap">
+    <a href="#tax">실수령액 계산기</a>
+    <a href="#guide">세율 안내</a>
+    <a href="#lotto">번호 생성기</a>
+    <a href="#faq">자주 묻는 질문</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 광고 슬롯 1 -->
+  <!-- ▼ AdSense 승인 후 아래 aside 를 지우고 애드센스 광고 코드로 바꾸세요 (반응형) ▼ -->
+  <aside class="ad-slot" aria-label="광고 영역">광고 영역 · AD</aside>
+
+  <!-- ============ 1. 실수령액 계산기 ============ -->
+  <section class="card" id="tax" aria-labelledby="tax-title">
+    <h2 id="tax-title"><span class="num">1</span>로또 당첨금 실수령액 계산기</h2>
+    <p class="sub">당첨금을 입력하면 원천징수 세금과 실제로 받는 금액을 계산합니다.</p>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="prize">당첨금</label>
+        <div class="input-box">
+          <input id="prize" type="text" inputmode="numeric" autocomplete="off" value="2,000,000,000" aria-describedby="prize-hint" placeholder="예: 2000000000">
+          <span class="unit">원</span>
+        </div>
+        <p class="hint" id="prize-hint">숫자만 입력해도 콤마가 자동으로 붙습니다. (분리과세 · 지방소득세 포함)</p>
+      </div>
+    </div>
+
+    <div class="presets" role="group" aria-label="자주 쓰는 당첨금">
+      <button type="button" data-value="2000000000">1등 20억<span>실수령 13.7억</span></button>
+      <button type="button" data-value="1500000000">1등 15억<span>실수령 10.4억</span></button>
+      <button type="button" data-value="1000000000">1등 10억<span>실수령 7.0억</span></button>
+      <button type="button" data-value="50000000">2등 5천만<span>실수령 3,900만</span></button>
+      <button type="button" data-value="1500000">3등 150만<span>비과세</span></button>
+      <button type="button" data-value="300000000">3억<span>경계 금액</span></button>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="label">실수령액 (세금 떼고 받는 돈)</div>
+      <div class="big" id="netAmount">0<small>원</small></div>
+      <div class="korean" id="netKorean">0원</div>
+      <dl class="meta">
+        <div>
+          <dt>당첨금</dt>
+          <dd id="metaPrize">0원</dd>
+        </div>
+        <div>
+          <dt>원천징수 세액</dt>
+          <dd id="metaTax" class="warn">0원</dd>
+        </div>
+        <div>
+          <dt>실효세율</dt>
+          <dd id="metaRate">0%</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div id="pitfallTip" class="tip" role="status">
+      <b>잠깐!</b> 이 금액대는 실수령액이 200만원보다 적습니다. 200만원을 1원이라도 넘으면 당첨금 <b>전액</b>에 22%가 붙기 때문입니다. 실수령이 200만원을 넘으려면 당첨금이 약 <b>256만 4,103원</b> 이상이어야 합니다.
+    </div>
+
+    <h3>세율 구간별 상세 내역</h3>
+    <div class="table-wrap">
+      <table id="breakdown">
+        <caption>소득세법 제129조(원천징수세율) · 지방세법 제103조의13 기준. 지방소득세는 소득세의 10%입니다.</caption>
+        <thead>
+          <tr>
+            <th scope="col">과세 구간</th>
+            <th scope="col">과세금액</th>
+            <th scope="col">세율</th>
+            <th scope="col">소득세</th>
+            <th scope="col">지방소득세</th>
+            <th scope="col">세액 합계</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="rowFree">
+            <th scope="row">200만원 이하 (비과세)</th>
+            <td id="bdFreeBase">0원</td>
+            <td class="zero">0%</td>
+            <td class="zero">0원</td>
+            <td class="zero">0원</td>
+            <td class="zero">0원</td>
+          </tr>
+          <tr id="rowLow">
+            <th scope="row">200만원 초과 ~ 3억원 이하</th>
+            <td id="bdLowBase">0원</td>
+            <td>22%</td>
+            <td id="bdLowIncome">0원</td>
+            <td id="bdLowLocal">0원</td>
+            <td id="bdLowTax" class="hi">0원</td>
+          </tr>
+          <tr id="rowHigh">
+            <th scope="row">3억원 초과분</th>
+            <td id="bdHighBase">0원</td>
+            <td>33%</td>
+            <td id="bdHighIncome">0원</td>
+            <td id="bdHighLocal">0원</td>
+            <td id="bdHighTax" class="hi">0원</td>
+          </tr>
+          <tr class="total">
+            <th scope="row">합계</th>
+            <td id="bdTotalBase">0원</td>
+            <td>—</td>
+            <td id="bdTotalIncome">0원</td>
+            <td id="bdTotalLocal">0원</td>
+            <td id="bdTotalTax">0원</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <p><b>200만원은 ‘공제’가 아니라 ‘문턱’입니다.</b> 200만원 이하는 세금이 없지만, 1원이라도 넘으면 넘는 부분만이 아니라 당첨금 <b>전액</b>에 22%가 적용됩니다.</p>
+      <p><b>3억원은 구간을 나누는 선입니다.</b> 3억원까지는 22%, 3억원을 넘는 부분에만 33%가 붙습니다. 그래서 20억원은 전체의 33%가 아니라 실효 31.35%가 됩니다.</p>
+      <p><b>복권 당첨금은 분리과세</b>입니다. 받을 때 원천징수로 끝나고, 다음 해 5월 종합소득세에 합산되지 않습니다. 지방소득세도 함께 떼므로 따로 낼 것은 없습니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 세율 안내 ============ -->
+  <section class="card" id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">로또 세금, 이렇게 계산됩니다</h2>
+    <p class="sub">복권 당첨금은 기타소득으로 분류되어, 받을 때 세금을 먼저 떼고 지급합니다(원천징수).</p>
+    <div class="rates">
+      <div class="rate r1">
+        <div class="tag">0원</div>
+        <div>
+          <b>200만원 이하</b>
+          <p>비과세. 3·4·5등 대부분이 여기에 들어갑니다. (4등 5만원, 5등 5천원)</p>
+        </div>
+      </div>
+      <div class="rate r2">
+        <div class="tag">22%</div>
+        <div>
+          <b>200만원 초과 ~ 3억원 이하</b>
+          <p>소득세 20% + 지방소득세 2%. 2등(약 5천만원)과 3등 고액 구간이 여기입니다.</p>
+        </div>
+      </div>
+      <div class="rate r3">
+        <div class="tag">33%</div>
+        <div>
+          <b>3억원 초과분</b>
+          <p>소득세 30% + 지방소득세 3%. 3억원을 넘는 부분에만 적용됩니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>자주 찾는 금액 실수령액</h3>
+    <div class="table-wrap">
+      <table>
+        <caption>회차·당첨자 수에 따라 1~3등 당첨금은 달라집니다. 아래는 대표 금액 기준입니다.</caption>
+        <thead>
+          <tr>
+            <th scope="col">구분 / 당첨금</th>
+            <th scope="col">세금</th>
+            <th scope="col">실수령액</th>
+            <th scope="col">실효세율</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1등 · 20억원</th><td>6억 2,700만원</td><td><b>13억 7,300만원</b></td><td>31.35%</td></tr>
+          <tr><th scope="row">1등 · 15억원</th><td>4억 6,200만원</td><td><b>10억 3,800만원</b></td><td>30.8%</td></tr>
+          <tr><th scope="row">1등 · 10억원</th><td>2억 9,700만원</td><td><b>7억 300만원</b></td><td>29.7%</td></tr>
+          <tr><th scope="row">2등 · 5천만원</th><td>1,100만원</td><td><b>3,900만원</b></td><td>22%</td></tr>
+          <tr><th scope="row">3등 · 150만원</th><td class="zero">0원</td><td><b>150만원</b></td><td class="zero">비과세</td></tr>
+          <tr><th scope="row">4등 · 5만원</th><td class="zero">0원</td><td><b>5만원</b></td><td class="zero">비과세</td></tr>
+          <tr><th scope="row">5등 · 5천원</th><td class="zero">0원</td><td><b>5,000원</b></td><td class="zero">비과세</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 2. 번호 생성기 ============ -->
+  <section class="card" id="lotto" aria-labelledby="lotto-title">
+    <h2 id="lotto-title"><span class="num">2</span>로또 번호 생성기 (5게임)</h2>
+    <p class="sub">원하는 숫자는 <b>고정수</b>로, 빼고 싶은 숫자는 <b>제외수</b>로 골라 두면 5게임을 한 번에 뽑아 줍니다.</p>
+
+    <div class="pad-head">
+      <div class="t">고정수 <em>· 매 게임에 반드시 포함 (최대 5개)</em></div>
+      <div class="count" id="fixedCount">0개</div>
+    </div>
+    <div class="pad fixed" id="fixedPad" role="group" aria-label="고정수 선택"></div>
+
+    <div class="pad-head">
+      <div class="t">제외수 <em>· 어떤 게임에도 나오지 않음</em></div>
+      <div class="count ex" id="excludedCount">0개</div>
+    </div>
+    <div class="pad excluded" id="excludedPad" role="group" aria-label="제외수 선택"></div>
+
+    <div class="gen-actions">
+      <button type="button" class="btn btn-primary" id="genBtn">🎲 번호 5게임 뽑기</button>
+      <button type="button" class="btn btn-ghost" id="resetBtn">초기화</button>
+      <button type="button" class="btn btn-copy" id="copyAllBtn">전체 복사</button>
+    </div>
+    <p class="gen-msg" id="genMsg" role="status"></p>
+
+    <div class="games" id="games" aria-live="polite"></div>
+    <p class="stat-line">한 게임당 6개, 1~45 중복 없이 자동 정렬 · <b>1등 확률 1/8,145,060</b>은 어떤 번호든 같습니다.</p>
+  </section>
+
+  <!-- 광고 슬롯 2 -->
+  <!-- ▼ AdSense 승인 후 아래 aside 를 광고 코드로 바꾸세요 (본문 중간 삽입형) ▼ -->
+  <aside class="ad-slot" aria-label="광고 영역">광고 영역 · AD</aside>
+
+  <!-- ============ 프로모 배너 ============ -->
+  <section class="banner" aria-label="잭팟랩 채널 안내">
+    <div>
+      <strong>매주 무료 로또 조합, 잭팟랩에서 받아 가세요</strong>
+      <p>직접 분석해 뽑은 번호를 유튜브와 네이버 카페에서 매주 무료로 나눕니다.</p>
+    </div>
+    <div class="banner-btns">
+      <a class="yt" href="https://www.youtube.com/channel/UCEm8pHzZnHUSIGylXt2WNNg" target="_blank" rel="noopener noreferrer">▶ 유튜브 잭팟랩</a>
+      <a class="cafe" href="https://cafe.naver.com/holicmuz" target="_blank" rel="noopener noreferrer">네이버 카페 잭팟랩</a>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="card" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <p class="sub">세금 계산에서 가장 많이 헷갈리는 부분만 모았습니다.</p>
+
+    <details class="faq" open>
+      <summary>로또 1등 20억원에 당첨되면 세금은 얼마인가요?</summary>
+      <p>3억원까지 22%인 6,600만원, 3억원을 넘는 17억원에 33%인 5억 6,100만원을 더해 <b>6억 2,700만원</b>을 떼고 <b>13억 7,300만원</b>을 받습니다. 전체 금액에 33%를 곱하는 것이 아니라는 점이 핵심입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>200만원 이하 당첨금은 세금이 없나요?</summary>
+      <p>네. 건별 200만원 이하면 비과세입니다. 다만 200만원을 1원이라도 넘기면 당첨금 전액에 22%가 붙습니다. 그래서 200만원과 201만원의 실수령액이 각각 200만원, 156만 7,800원으로 역전됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>3억원을 넘으면 33%를 전부 내야 하나요?</summary>
+      <p>아닙니다. 3억원까지는 22%, 3억원을 초과하는 부분에만 33%가 적용됩니다. 4억원이면 6,600만원 + 3,300만원 = 9,900만원이 세금이고 실수령은 3억 100만원입니다.</p>
+    </details>
+    <details class="faq">
+      <summary>다음 해 5월에 종합소득세 신고를 또 해야 하나요?</summary>
+      <p>복권 당첨금은 분리과세 기타소득입니다. 받을 때 원천징수된 세금으로 끝나며, 직장 월급이나 사업소득과 합쳐서 다시 신고하지 않습니다. 지방소득세도 함께 원천징수됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>당첨금을 나눠 받으면 세금이 달라지나요?</summary>
+      <p>연금복권처럼 나눠 받는 경우에는 나눠 받는 금액을 모두 더한 합계로 200만원 이하인지를 따집니다. 로또처럼 한 번에 받는 경우에는 그 금액으로 계산합니다. 가족과 나눠 갖는 경우에는 실제 지급받는 사람 기준으로 각각 판단합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>번호 생성기가 당첨 확률을 높여 주나요?</summary>
+      <p>아닙니다. 무작위로 뽑은 번호이므로 어떤 번호를 골라도 1등 확률은 8,145,060분의 1로 같습니다. 고정수·제외수는 번호 고르는 시간을 줄여 주는 기능일 뿐입니다.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="fcard">
+    <div class="fnav">
+      <a href="#tax">실수령액 계산기</a>
+      <a href="#lotto">번호 생성기</a>
+      <a href="https://cafe.naver.com/holicmuz" target="_blank" rel="noopener noreferrer">네이버 카페</a>
+      <a href="https://www.youtube.com/channel/UCEm8pHzZnHUSIGylXt2WNNg" target="_blank" rel="noopener noreferrer">유튜브</a>
+    </div>
+    <p><b>참고용 안내</b> — 이 계산기는 2026년 현행 소득세법(제129조)과 지방세법(제103조의13)을 기준으로 한 참고용 도구입니다. 실제 지급액과 세액은 동행복권 지급 절차와 세법 개정에 따라 달라질 수 있으니, 큰 금액은 국세청(국번 없이 126)이나 세무 전문가에게 확인하세요.</p>
+    <p>이 사이트는 기획재정부 복권위원회·동행복권과 무관한 개인 사이트입니다. 개인정보를 수집하지 않으며, 입력한 당첨금과 번호는 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않습니다. 만 19세 미만은 복권을 구매할 수 없습니다.</p>
+  </div>
+  <div class="copyright">© 2026 잭팟랩 · 로또는 오락으로, 과소비는 금물입니다.</div>
+</footer>
+
+<noscript>
+  <div style="max-width:1040px;margin:0 auto 30px;padding:0 16px;color:#8f2d1c;font-size:13px">
+    이 계산기는 자바스크립트로 동작합니다. 브라우저에서 자바스크립트를 켜면 실수령액 계산과 번호 생성이 가능합니다. (세율: 200만원 이하 비과세, 3억원 이하 22%, 3억원 초과분 33%)
+  </div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1) 세금 계산 로직
+     - 200만원 이하: 비과세
+     - 200만원 초과 ~ 3억원 이하: 22% (소득세 20% + 지방소득세 2%)
+     - 3억원 초과분: 33% (소득세 30% + 지방소득세 3%)
+     ========================================================= */
+  var FREE_LIMIT = 2000000;
+  var CAP = 300000000;
+  var INCOME_LOW = 0.20;
+  var INCOME_HIGH = 0.30;
+  var LOCAL_RATE = 0.10;
+
+  function num(v) {
+    var n = Number(v);
+    return isFinite(n) ? n : 0;
+  }
+
+  function comma(n) {
+    var s = String(Math.round(num(n)));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function won(n) {
+    return comma(n) + '원';
+  }
+
+  function koreanUnit(n) {
+    n = Math.round(num(n));
+    if (n <= 0) { return '0원'; }
+    var eok = Math.floor(n / 100000000);
+    var man = Math.floor((n % 100000000) / 10000);
+    var rest = n % 10000;
+    var out = [];
+    if (eok) { out.push(comma(eok) + '억'); }
+    if (man) { out.push(comma(man) + '만'); }
+    if (rest) { out.push(comma(rest)); }
+    return out.join(' ') + '원';
+  }
+
+  function calcTax(value) {
+    var prize = Math.floor(num(value));
+    if (prize < 0) { prize = 0; }
+
+    var lowBase = 0;
+    var highBase = 0;
+    var incomeLow = 0;
+    var localLow = 0;
+    var incomeHigh = 0;
+    var localHigh = 0;
+
+    if (prize > FREE_LIMIT) {
+      lowBase = Math.min(prize, CAP);
+      highBase = Math.max(0, prize - CAP);
+      incomeLow = Math.floor(lowBase * INCOME_LOW);
+      localLow = Math.floor(incomeLow * LOCAL_RATE);
+      incomeHigh = Math.floor(highBase * INCOME_HIGH);
+      localHigh = Math.floor(incomeHigh * LOCAL_RATE);
+    }
+
+    var income = incomeLow + incomeHigh;
+    var local = localLow + localHigh;
+    var tax = income + local;
+
+    return {
+      prize: prize,
+      lowBase: lowBase,
+      highBase: highBase,
+      incomeLow: incomeLow,
+      localLow: localLow,
+      incomeHigh: incomeHigh,
+      localHigh: localHigh,
+      income: income,
+      local: local,
+      tax: tax,
+      net: prize - tax,
+      effective: prize > 0 ? tax / prize : 0
+    };
+  }
+
+  /* =========================================================
+     2) 계산기 화면
+     ========================================================= */
+  var prizeInput = document.getElementById('prize');
+  var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.presets button'));
+
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el) { el.textContent = text; }
+  }
+
+  function renderCalc(prize) {
+    var r = calcTax(prize);
+
+    document.getElementById('netAmount').innerHTML = comma(r.net) + '<small>원</small>';
+    setText('netKorean', koreanUnit(r.net));
+    setText('metaPrize', won(r.prize));
+    setText('metaTax', won(r.tax));
+    setText('metaRate', (r.prize > 0 ? (r.effective * 100).toFixed(2) : '0.00') + '%');
+
+    setText('bdFreeBase', r.prize > 0 && r.prize <= FREE_LIMIT ? won(r.prize) : '0원');
+    setText('bdLowBase', won(r.lowBase));
+    setText('bdLowIncome', won(r.incomeLow));
+    setText('bdLowLocal', won(r.localLow));
+    setText('bdLowTax', won(r.incomeLow + r.localLow));
+    setText('bdHighBase', won(r.highBase));
+    setText('bdHighIncome', won(r.incomeHigh));
+    setText('bdHighLocal', won(r.localHigh));
+    setText('bdHighTax', won(r.incomeHigh + r.localHigh));
+
+    setText('bdTotalBase', won(r.lowBase + r.highBase));
+    setText('bdTotalIncome', won(r.income));
+    setText('bdTotalLocal', won(r.local));
+    setText('bdTotalTax', won(r.tax));
+
+    document.getElementById('rowLow').className = r.lowBase > 0 ? 'on' : '';
+    document.getElementById('rowHigh').className = r.highBase > 0 ? 'on' : '';
+
+    // 200만원을 살짝 넘어 손해인 구간 (2,000,001 ~ 2,564,102원)
+    var tipEl = document.getElementById('pitfallTip');
+    if (r.prize > FREE_LIMIT && r.net < FREE_LIMIT) {
+      tipEl.className = 'tip show';
+    } else {
+      tipEl.className = 'tip';
+    }
+
+    for (var i = 0; i < presetBtns.length; i++) {
+      var on = Number(presetBtns[i].getAttribute('data-value')) === r.prize;
+      presetBtns[i].className = on ? 'on' : '';
+    }
+  }
+
+  function digitsOnly(str) {
+    return String(str == null ? '' : str).replace(/[^0-9]/g, '');
+  }
+
+  function currentPrize() {
+    return Number(digitsOnly(prizeInput.value)) || 0;
+  }
+
+  function formatInput() {
+    var d = digitsOnly(prizeInput.value).replace(/^0+(?=\d)/, '');
+    if (d.length > 13) { d = d.slice(0, 13); }
+    prizeInput.value = d ? comma(Number(d)) : '';
+    return Number(d) || 0;
+  }
+
+  prizeInput.addEventListener('input', function () {
+    renderCalc(formatInput());
+  });
+
+  prizeInput.addEventListener('blur', function () {
+    var p = formatInput();
+    if (p === 0) {
+      prizeInput.value = '0';
+    }
+    renderCalc(currentPrize());
+  });
+
+  prizeInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      renderCalc(formatInput());
+    }
+  });
+
+  presetBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = Number(btn.getAttribute('data-value')) || 0;
+      prizeInput.value = comma(v);
+      renderCalc(v);
+      if (window.innerWidth < 720) {
+        var res = document.querySelector('.result');
+        if (res && res.scrollIntoView) { res.scrollIntoView({ block: 'nearest' }); }
+      }
+    });
+  });
+
+  // 첫 화면 예시 값 (1등 20억)
+  if (!digitsOnly(prizeInput.value)) {
+    prizeInput.value = comma(2000000000);
+  }
+  renderCalc(currentPrize());
+
+  /* =========================================================
+     3) 번호 생성기
+     ========================================================= */
+  var fixedSet = {};
+  var excludedSet = {};
+  var MAX_FIXED = 5;
+  var lastGames = [];
+
+  function pad2(n) {
+    var s = String(n);
+    return s.length < 2 ? '0' + s : s;
+  }
+
+  function keysOf(obj) {
+    var out = [];
+    for (var k in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, k)) { out.push(Number(k)); }
+    }
+    return out.sort(function (a, b) { return a - b; });
+  }
+
+  function countOf(obj) {
+    return keysOf(obj).length;
+  }
+
+  function buildPad(el) {
+    var html = '';
+    for (var i = 1; i <= 45; i++) {
+      html += '<button type="button" class="padbtn" data-n="' + i + '">' + pad2(i) + '</button>';
+    }
+    el.innerHTML = html;
+  }
+
+  var fixedPad = document.getElementById('fixedPad');
+  var excludedPad = document.getElementById('excludedPad');
+  buildPad(fixedPad);
+  buildPad(excludedPad);
+
+  function syncPads() {
+    var all = document.querySelectorAll('.padbtn');
+    for (var i = 0; i < all.length; i++) {
+      var n = Number(all[i].getAttribute('data-n'));
+      var inFixed = !!fixedSet[n];
+      var inExcluded = !!excludedSet[n];
+      var cls = 'padbtn';
+      if ((all[i].parentNode === fixedPad && inFixed) || (all[i].parentNode === excludedPad && inExcluded)) {
+        cls += ' sel';
+      }
+      all[i].className = cls;
+      all[i].setAttribute('aria-pressed', (all[i].parentNode === fixedPad ? inFixed : inExcluded) ? 'true' : 'false');
+    }
+    document.getElementById('fixedCount').textContent = countOf(fixedSet) + '개';
+    document.getElementById('excludedCount').textContent = countOf(excludedSet) + '개';
+  }
+
+  function setMsg(text) {
+    document.getElementById('genMsg').textContent = text || '';
+  }
+
+  function onPadClick(e, target) {
+    var btn = e.target;
+    if (!btn || btn.tagName !== 'BUTTON' || !btn.classList.contains('padbtn')) { return; }
+    var n = Number(btn.getAttribute('data-n'));
+    if (target === 'fixed') {
+      if (fixedSet[n]) {
+        delete fixedSet[n];
+      } else {
+        if (countOf(fixedSet) >= MAX_FIXED) {
+          setMsg('고정수는 최대 ' + MAX_FIXED + '개까지 고를 수 있어요.');
+          return;
+        }
+        fixedSet[n] = true;
+        delete excludedSet[n];
+      }
+    } else {
+      if (excludedSet[n]) {
+        delete excludedSet[n];
+      } else {
+        excludedSet[n] = true;
+        delete fixedSet[n];
+      }
+    }
+    setMsg('');
+    syncPads();
+  }
+
+  fixedPad.addEventListener('click', function (e) { onPadClick(e, 'fixed'); });
+  excludedPad.addEventListener('click', function (e) { onPadClick(e, 'excluded'); });
+
+  function shuffle(arr) {
+    var a = arr.slice(0);
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  function nCr(n, r) {
+    if (r < 0 || r > n) { return 0; }
+    r = Math.min(r, n - r);
+    var out = 1;
+    for (var i = 1; i <= r; i++) { out = out * (n - r + i) / i; }
+    return Math.round(out);
+  }
+
+  function ballClass(n) {
+    if (n <= 10) { return 'c1'; }
+    if (n <= 20) { return 'c2'; }
+    if (n <= 30) { return 'c3'; }
+    if (n <= 40) { return 'c4'; }
+    return 'c5';
+  }
+
+  function renderGames(games) {
+    var host = document.getElementById('games');
+    var html = '';
+    for (var i = 0; i < games.length; i++) {
+      var balls = '';
+      for (var j = 0; j < games[i].length; j++) {
+        var n = games[i][j];
+        var extra = fixedSet[n] ? ' fix' : '';
+        balls += '<span class="ball ' + ballClass(n) + extra + '">' + pad2(n) + '</span>';
+      }
+      html += '<div class="game">' +
+        '<span class="idx">' + (i + 1) + '게임</span>' +
+        '<div class="balls">' + balls + '</div>' +
+        '<button type="button" class="rowcopy" data-game="' + i + '">복사</button>' +
+        '</div>';
+    }
+    host.innerHTML = html;
+  }
+
+  function generate() {
+    var fixed = keysOf(fixedSet);
+    var pool = [];
+    for (var i = 1; i <= 45; i++) {
+      if (!fixedSet[i] && !excludedSet[i]) { pool.push(i); }
+    }
+    var need = 6 - fixed.length;
+
+    if (fixed.length > MAX_FIXED) {
+      setMsg('고정수를 ' + MAX_FIXED + '개 이하로 줄여 주세요.');
+      return;
+    }
+    if (need < 1) {
+      setMsg('고정수가 6개면 번호를 뽑을 자리가 없어요. 고정수를 5개 이하로 줄여 주세요.');
+      return;
+    }
+    if (pool.length < need) {
+      setMsg('제외수가 너무 많아 번호를 채울 수 없어요. 제외수를 줄여 주세요. (남은 번호 ' + pool.length + '개)');
+      return;
+    }
+    setMsg('');
+
+    var games = [];
+    var seen = {};
+    var guard = 0;
+    while (games.length < 5 && guard < 3000) {
+      guard++;
+      var picked = shuffle(pool).slice(0, need);
+      var combo = fixed.concat(picked).sort(function (a, b) { return a - b; });
+      var key = combo.join('-');
+      if (!seen[key]) {
+        seen[key] = true;
+        games.push(combo);
+      }
+    }
+    while (games.length < 5) {
+      games.push(fixed.concat(shuffle(pool).slice(0, need)).sort(function (a, b) { return a - b; }));
+    }
+
+    lastGames = games;
+    renderGames(games);
+
+    var combos = nCr(pool.length, need);
+    if (combos < 5) {
+      setMsg('남은 번호가 적어 게임이 겹칠 수밖에 없어요. (서로 다른 조합 ' + combos + '가지)');
+      document.getElementById('genMsg').style.color = '#9a6a00';
+    } else {
+      document.getElementById('genMsg').style.color = '';
+    }
+  }
+
+  function gameLine(game) {
+    var parts = [];
+    for (var i = 0; i < game.length; i++) { parts.push(pad2(game[i])); }
+    return parts.join(' ');
+  }
+
+  function copyText(text, onDone) {
+    function legacy() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      onDone(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { onDone(true); }, legacy);
+    } else {
+      legacy();
+    }
+  }
+
+  function flash(btn, ok) {
+    var original = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', original);
+    btn.textContent = ok ? '복사됨 ✓' : '직접 선택해 주세요';
+    if (ok) { btn.classList.add('done'); }
+    window.setTimeout(function () {
+      btn.textContent = original;
+      btn.classList.remove('done');
+    }, 1600);
+  }
+
+  function todayStamp() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  document.getElementById('genBtn').addEventListener('click', generate);
+
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    fixedSet = {};
+    excludedSet = {};
+    setMsg('');
+    syncPads();
+    generate();
+  });
+
+  document.getElementById('copyAllBtn').addEventListener('click', function () {
+    if (!lastGames.length) { generate(); }
+    var lines = ['[잭팟랩] 로또 번호 5게임 (' + todayStamp() + ')'];
+    for (var i = 0; i < lastGames.length; i++) {
+      lines.push((i + 1) + '게임  ' + gameLine(lastGames[i]));
+    }
+    var f = keysOf(fixedSet);
+    var x = keysOf(excludedSet);
+    if (f.length) { lines.push('고정수 ' + f.map(pad2).join(', ')); }
+    if (x.length) { lines.push('제외수 ' + x.map(pad2).join(', ')); }
+    lines.push('번호 생성 · 잭팟랩 로또 계산기');
+    var btn = this;
+    copyText(lines.join('\n'), function (ok) { flash(btn, ok); });
+  });
+
+  document.getElementById('games').addEventListener('click', function (e) {
+    var btn = e.target;
+    if (!btn || !btn.classList.contains('rowcopy')) { return; }
+    var idx = Number(btn.getAttribute('data-game'));
+    var game = lastGames[idx];
+    if (!game) { return; }
+    copyText(gameLine(game), function (ok) { flash(btn, ok); });
+  });
+
+  /* 첫 화면에 5게임을 미리 보여 줍니다 */
+  syncPads();
+  generate();
+})();
+</script>
+</body>
+</html>
