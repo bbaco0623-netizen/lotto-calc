@@ -115,14 +115,21 @@
   }
   .tagline{
     margin:13px auto 0;
-    max-width:310px;
+    max-width:340px;
     font-size:13.5px;line-height:1.6;
     color:var(--text-soft);
     word-break:keep-all;
   }
+  .tagline .sub{
+    display:block;
+    margin-top:3px;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:.01em;
+  }
   .disclosure{
     margin:14px auto 0;
-    max-width:330px;
+    max-width:320px;
     font-size:10.5px;line-height:1.55;
     color:var(--muted);
     opacity:.9;
@@ -193,11 +200,13 @@
   }
   .arrow{
     flex:0 0 auto;
-    font-size:12px;
+    display:grid;place-items:center;
+    width:18px;height:18px;
     color:var(--accent);
-    opacity:.85;
+    opacity:.9;
     transition:transform .16s ease;
   }
+  .arrow svg{width:13px;height:13px;display:block}
   a.link:hover .arrow{transform:translate(2px,-2px)}
 
   /* ── 하단 소셜 ────────────────────────── */
@@ -220,7 +229,8 @@
   }
   .social a:hover{background:var(--card);color:var(--text)}
   .social a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .social .gl{font-size:11px;opacity:.75}
+  .social .gl{display:inline-grid;place-items:center;width:11px;height:11px;opacity:.7}
+  .social .gl svg{width:10px;height:10px;display:block}
 
   footer{
     margin-top:26px;
@@ -252,7 +262,7 @@
     <div class="avatar" id="avatar" aria-hidden="true">시</div>
     <h1 id="name">시온</h1>
     <p class="handle" id="handle">@haeonsion</p>
-    <p class="tagline" id="tagline">집에만 있어도 삶의 질이 올라가는 것들 🏠 · 수·금·일 저녁 8시</p>
+    <p class="tagline" id="tagline">집에만 있어도 삶의 질이 올라가는 것들 🏠<span class="sub">수·금·일 저녁 8시</span></p>
     <p class="disclosure" id="disclosure">※ 이 페이지의 쿠팡 파트너스 링크를 통해 구매 시 일정액의 수수료를 제공받습니다.</p>
   </header>
 
@@ -303,6 +313,7 @@ const FALLBACK = {
 };
 
 const $ = (id) => document.getElementById(id);
+const ARROW_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5"/><path d="M6.2 5H11v4.8"/></svg>';
 
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -317,7 +328,14 @@ function render(data) {
   if (p.avatar) { $("avatar").textContent = p.avatar; }
   if (p.name) { $("name").textContent = p.name; document.title = p.name + " | 집에만 있어도 삶의 질이 올라가는 것들 · @" + (p.handle || "haeonsion"); }
   if (p.handle) { $("handle").textContent = "@" + p.handle.replace(/^@/, ""); }
-  if (p.tagline) { $("tagline").textContent = p.tagline; }
+  if (p.tagline) {
+    const tg = $("tagline");
+    const parts = p.tagline.split(" · ");
+    tg.textContent = parts[0];
+    parts.slice(1).forEach((rest) => {
+      tg.appendChild(el("span", "sub", rest));
+    });
+  }
   if (p.disclosure) { $("disclosure").textContent = p.disclosure; } else { $("disclosure").hidden = true; }
 
   const titleEl = $("listTitle"), noteEl = $("sectionNote");
@@ -355,7 +373,8 @@ function render(data) {
     body.appendChild(row);
     if (item.desc) body.appendChild(el("span", "desc", item.desc));
 
-    const arrow = el("span", "arrow", "↗");
+    const arrow = el("span", "arrow");
+    arrow.innerHTML = ARROW_SVG;
     arrow.setAttribute("aria-hidden", "true");
 
     a.append(tile, body, arrow);
@@ -377,7 +396,8 @@ function renderSocial(items) {
     a.rel = "noopener noreferrer";
     a.setAttribute("aria-label", s.label || s.short || "링크");
     a.appendChild(document.createTextNode(s.short || s.label || "링크"));
-    const gl = el("span", "gl", "↗");
+    const gl = el("span", "gl");
+    gl.innerHTML = ARROW_SVG;
     gl.setAttribute("aria-hidden", "true");
     a.appendChild(gl);
     box.appendChild(a);
