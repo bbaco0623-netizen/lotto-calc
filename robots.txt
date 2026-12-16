@@ -1,0 +1,12 @@
+# 빠클 컴퍼니 무료 계산기 (bbaco0623-netizen.github.io/lotto-calc)
+# 모든 검색엔진의 수집을 허용합니다.
+
+User-agent: *
+Allow: /
+Disallow: /*?*
+
+# 이미지 검색 허용
+User-agent: Googlebot-Image
+Allow: /
+
+Sitemap: https://bbaco0623-netizen.github.io/lotto-calc/sitemap.xml
