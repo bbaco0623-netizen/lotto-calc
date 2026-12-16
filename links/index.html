@@ -209,6 +209,17 @@
   .arrow svg{width:13px;height:13px;display:block}
   a.link:hover .arrow{transform:translate(2px,-2px)}
 
+  /* ── 무료 계산기(강조 버튼) ───────────────── */
+  a.link.calc{
+    border-color:color-mix(in srgb, var(--accent) 38%, var(--line));
+    background:linear-gradient(140deg, var(--card) 0%, color-mix(in srgb, var(--accent) 9%, var(--card)) 100%);
+  }
+  a.link.calc .tile{
+    background:color-mix(in srgb, var(--accent) 15%, var(--tile));
+    border-color:color-mix(in srgb, var(--accent) 28%, var(--tile-line));
+  }
+  .tool-section{margin-top:22px}
+
   /* ── 하단 소셜 ────────────────────────── */
   .social{
     display:flex;gap:8px;
@@ -277,12 +288,29 @@
         <li><a class="link" href="https://link.coupang.com/a/jvT5tbbSXk" rel="sponsored noopener"><span class="tile">🧲</span><span class="body"><span class="row"><span class="title">자석 케이블 정리 홀더</span></span><span class="desc">책상 밑 충전기 줄 붙잡기</span></span><span class="arrow">↗</span></a></li>
         <li><a class="link" href="https://link.coupang.com/a/jvT8yRFado" rel="sponsored noopener"><span class="tile">🧶</span><span class="body"><span class="row"><span class="title">스탠드형 보풀 제거기</span></span><span class="desc">겨울 니트·코트 보풀 한 번에</span></span><span class="arrow">↗</span></a></li>
       </ul>
+      <div class="tool-section">
+        <div class="section-head">
+          <span class="section-title">무료 계산기</span>
+          <span class="section-note">회원가입 없이 바로</span>
+        </div>
+        <ul class="links">
+          <li><a class="link calc" href="https://bbaco0623-netizen.github.io/lotto-calc/tax/" rel="noopener"><span class="tile">🧮</span><span class="body"><span class="row"><span class="title">2026 월급·연말정산 계산기</span><span class="chip">무료</span></span><span class="desc">실수령액 · 13월의 월급 바로 계산</span></span><span class="arrow">↗</span></a></li>
+        </ul>
+      </div>
       <div class="social">
         <a href="https://www.instagram.com/haeonsion/" rel="noopener">인스타그램 <span class="gl">↗</span></a>
         <a href="https://www.instagram.com/p/Dg-aI_oE0hY/" rel="noopener">최근 게시물 <span class="gl">↗</span></a>
       </div>
     </noscript>
     <ul class="links" id="links" hidden></ul>
+  </section>
+
+  <section class="tool-section" id="toolSection" aria-labelledby="toolTitle" hidden>
+    <div class="section-head">
+      <span class="section-title" id="toolTitle">무료 계산기</span>
+      <span class="section-note" id="toolNote"></span>
+    </div>
+    <ul class="links" id="tools"></ul>
   </section>
 
   <div class="social" id="social" hidden></div>
@@ -301,6 +329,15 @@ const FALLBACK = {
   },
   sectionTitle: "가성비 꿀템 3선",
   sectionNote: "2탄 · 2026.12",
+  tool: {
+    sectionTitle: "무료 계산기",
+    sectionNote: "회원가입 없이 바로",
+    emoji: "🧮",
+    title: "2026 월급·연말정산 계산기",
+    desc: "실수령액 · 13월의 월급 바로 계산",
+    badge: "무료",
+    url: "https://bbaco0623-netizen.github.io/lotto-calc/tax/"
+  },
   links: [
     { emoji: "💡", title: "무선 LED 모션 센서등", desc: "현관·복도, 지나가면 알아서 켜져요", badge: "2탄", url: "https://link.coupang.com/a/jvTZ86Pcl2" },
     { emoji: "🧲", title: "자석 케이블 정리 홀더", desc: "책상 밑 충전기 줄 붙잡기", badge: "2탄", url: "https://link.coupang.com/a/jvT5tbbSXk" },
@@ -404,8 +441,51 @@ function renderSocial(items) {
   });
 }
 
+/* 무료 계산기 버튼 — 상품(제휴) 링크와 달리 sponsored 표기를 쓰지 않습니다. */
+function renderTool(t) {
+  const sec = $("toolSection");
+  if (!sec) return;
+  if (!t || !t.url) { sec.hidden = true; return; }
+
+  if (t.sectionTitle) { $("toolTitle").textContent = t.sectionTitle; }
+  const note = $("toolNote");
+  if (t.sectionNote) { note.textContent = t.sectionNote; } else { note.hidden = true; }
+
+  const list = $("tools");
+  list.innerHTML = "";
+
+  const a = document.createElement("a");
+  a.className = "link calc reveal";
+  a.href = t.url;
+  a.rel = "noopener";
+  a.target = "_blank";
+  a.style.animationDelay = "60ms";
+  a.setAttribute("aria-label", [t.title, t.desc].filter(Boolean).join(" — ") + " (무료 계산기, 새 창)");
+
+  const tile = el("span", "tile", t.emoji || "🧮");
+  tile.setAttribute("aria-hidden", "true");
+
+  const body = el("span", "body");
+  const row = el("span", "row");
+  row.appendChild(el("span", "title", t.title || "무료 계산기"));
+  if (t.badge) row.appendChild(el("span", "chip", t.badge));
+  body.appendChild(row);
+  if (t.desc) body.appendChild(el("span", "desc", t.desc));
+
+  const arrow = el("span", "arrow");
+  arrow.innerHTML = ARROW_SVG;
+  arrow.setAttribute("aria-hidden", "true");
+
+  a.append(tile, body, arrow);
+  const li = document.createElement("li");
+  li.appendChild(a);
+  list.appendChild(li);
+  sec.hidden = false;
+}
+
 function boot(data) {
   render(data);
+  renderTool(data.tool);
   renderSocial(data.social);
 }
 

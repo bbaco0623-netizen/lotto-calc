@@ -9,6 +9,15 @@
   },
   "sectionTitle": "가성비 꿀템 3선",
   "sectionNote": "2탄 · 2026.12",
+  "tool": {
+    "sectionTitle": "무료 계산기",
+    "sectionNote": "회원가입 없이 바로",
+    "emoji": "🧮",
+    "title": "2026 월급·연말정산 계산기",
+    "desc": "실수령액 · 13월의 월급 바로 계산",
+    "badge": "무료",
+    "url": "https://bbaco0623-netizen.github.io/lotto-calc/tax/"
+  },
   "links": [
     {
       "emoji": "💡",
