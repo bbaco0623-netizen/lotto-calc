@@ -1,4 +1,4 @@
-# 빠클 컴퍼니 무료 계산기 (bbaco0623-netizen.github.io/lotto-calc)
+# 새싹랩 무료 계산기 (https://seedworks.kr/lotto-calc/)
 # 모든 검색엔진의 수집을 허용합니다.
 
 User-agent: *
@@ -9,4 +9,4 @@ Disallow: /*?*
 User-agent: Googlebot-Image
 Allow: /
 
-Sitemap: https://bbaco0623-netizen.github.io/lotto-calc/sitemap.xml
+Sitemap: https://seedworks.kr/lotto-calc/sitemap.xml

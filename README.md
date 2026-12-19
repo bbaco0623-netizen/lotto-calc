@@ -52,7 +52,7 @@ python3 -m http.server 8000
 
 ## 3. GitHub Pages로 배포 (약 1분, 무료)
 
-> **현재 배포 상태**: 이 저장소(`bbaco0623-netizen/lotto-calc`)는 GitHub Pages **main / (root)** 로 배포되어 있고, 주소는 <https://bbaco0623-netizen.github.io/lotto-calc/> 입니다. `main` 브랜치에 push하면 1분 안에 자동으로 다시 배포됩니다. 아래 1~5는 다른 저장소에 새로 올릴 때의 절차입니다.
+> **현재 배포 상태**: 이 저장소(`bbaco0623-netizen/lotto-calc`)는 GitHub Pages **main / (root)** 로 배포되어 있고, 주소는 <https://seedworks.kr/lotto-calc/> 입니다. `main` 브랜치에 push하면 1분 안에 자동으로 다시 배포됩니다. 아래 1~5는 다른 저장소에 새로 올릴 때의 절차입니다.
 
 1. GitHub에서 **New repository** → 이름 예: `lotto-calculator` → **Public** 선택 → Create.
    (무료 계정은 Public 저장소에서만 Pages를 쓸 수 있습니다.)
@@ -79,13 +79,13 @@ python3 -m http.server 8000
 
 ## 5. 배포 주소 (지금은 반영 완료)
 
-`index.html` 안의 주소 5곳은 현재 배포 주소인 `https://bbaco0623-netizen.github.io/lotto-calc/` 로 이미 바뀌어 있습니다. 주소를 옮기거나 도메인을 붙일 때는 아래 5곳을 새 주소로 바꿔 주세요.
+`index.html` 안의 주소 5곳은 현재 배포 주소인 `https://seedworks.kr/lotto-calc/` 로 이미 바뀌어 있습니다. 주소를 옮기거나 도메인을 붙일 때는 아래 5곳을 새 주소로 바꿔 주세요.
 
 ```html
-<link rel="canonical" href="https://bbaco0623-netizen.github.io/lotto-calc/">          <!-- 1. 실제 주소 -->
-<meta property="og:url" content="https://bbaco0623-netizen.github.io/lotto-calc/">      <!-- 2. 실제 주소 -->
-<meta property="og:image" content="https://bbaco0623-netizen.github.io/lotto-calc/og-image.png"> <!-- 3. 실제 주소 + 이미지 경로 -->
-<meta name="twitter:image" content="https://bbaco0623-netizen.github.io/lotto-calc/og-image.png">
+<link rel="canonical" href="https://seedworks.kr/lotto-calc/">          <!-- 1. 실제 주소 -->
+<meta property="og:url" content="https://seedworks.kr/lotto-calc/">      <!-- 2. 실제 주소 -->
+<meta property="og:image" content="https://seedworks.kr/lotto-calc/og-image.png"> <!-- 3. 실제 주소 + 이미지 경로 -->
+<meta name="twitter:image" content="https://seedworks.kr/lotto-calc/og-image.png">
 <script type="application/ld+json"> … "url": …                                          <!-- 4. 구조화 데이터 url -->
 ```
 
